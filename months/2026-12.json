@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T05:48:06+00:00",
+ "updated": "2026-12-02T02:33:59+00:00",
  "weeks": [
   [
    "2026-11-29",
@@ -304,6 +304,14 @@
    "previous": ""
   },
   {
+   "date": "2026-12-01T09:13:00-05:00",
+   "country": "NZD",
+   "impact": "Low",
+   "title": "GDT Price Index",
+   "forecast": "",
+   "previous": "0.0%"
+  },
+  {
    "date": "2026-12-01T09:30:00-05:00",
    "country": "CAD",
    "impact": "Low",
@@ -358,6 +366,14 @@
    "title": "ISM Manufacturing Prices",
    "forecast": "71.4",
    "previous": "75.2"
+  },
+  {
+   "date": "2026-12-01T10:02:00-05:00",
+   "country": "USD",
+   "impact": "Low",
+   "title": "RCM/TIPP Economic Optimism",
+   "forecast": "49.3",
+   "previous": "48.5"
   },
   {
    "date": "2026-12-01T10:10:00-05:00",
@@ -500,7 +516,7 @@
    "country": "USD",
    "impact": "Low",
    "title": "Crude Oil Inventories",
-   "forecast": "",
+   "forecast": "1.0M",
    "previous": "1.1M"
   },
   {
@@ -628,7 +644,7 @@
    "country": "USD",
    "impact": "Low",
    "title": "Unemployment Claims",
-   "forecast": "190K",
+   "forecast": "192K",
    "previous": "189K"
   },
   {
@@ -636,7 +652,7 @@
    "country": "USD",
    "impact": "Low",
    "title": "Final Services PMI",
-   "forecast": "54.8",
+   "forecast": "54.7",
    "previous": "54.7"
   },
   {
@@ -660,7 +676,7 @@
    "country": "USD",
    "impact": "Low",
    "title": "Natural Gas Storage",
-   "forecast": "",
+   "forecast": "-21B",
    "previous": "-24B"
   },
   {
@@ -724,7 +740,7 @@
    "country": "USD",
    "impact": "High",
    "title": "Non-Farm Employment Change",
-   "forecast": "94K",
+   "forecast": "92K",
    "previous": "165K"
   },
   {
