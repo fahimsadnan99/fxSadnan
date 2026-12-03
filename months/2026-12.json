@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T02:33:59+00:00",
+ "updated": "2026-12-03T02:19:45+00:00",
  "weeks": [
   [
    "2026-11-29",
@@ -676,7 +676,7 @@
    "country": "USD",
    "impact": "Low",
    "title": "Natural Gas Storage",
-   "forecast": "-21B",
+   "forecast": "-22B",
    "previous": "-24B"
   },
   {
