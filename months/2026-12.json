@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T08:23:13+00:00",
+ "updated": "2026-12-07T22:53:24+00:00",
  "weeks": [
   [
    "2026-11-29",
@@ -936,7 +936,7 @@
    "country": "USD",
    "impact": "Low",
    "title": "Consumer Credit m/m",
-   "forecast": "14.2B",
+   "forecast": "12.6B",
    "previous": "27.8B"
   },
   {
@@ -960,7 +960,7 @@
    "country": "JPY",
    "impact": "Low",
    "title": "Household Spending y/y",
-   "forecast": "-2.3%",
+   "forecast": "-2.1%",
    "previous": "-6.8%"
   },
   {
@@ -976,7 +976,7 @@
    "country": "JPY",
    "impact": "Low",
    "title": "Current Account",
-   "forecast": "2.31T",
+   "forecast": "2.32T",
    "previous": "1.82T"
   },
   {
@@ -1016,7 +1016,7 @@
    "country": "CNY",
    "impact": "Low",
    "title": "Trade Balance",
-   "forecast": "745B",
+   "forecast": "810B",
    "previous": "713B"
   },
   {
@@ -1024,7 +1024,7 @@
    "country": "CNY",
    "impact": "Low",
    "title": "USD-Denominated Trade Balance",
-   "forecast": "118.5B",
+   "forecast": "120.4B",
    "previous": "105.3B"
   },
   {
@@ -1064,7 +1064,7 @@
    "country": "JPY",
    "impact": "Low",
    "title": "Economy Watchers Sentiment",
-   "forecast": "45.8",
+   "forecast": "45.7",
    "previous": "46.1"
   },
   {
@@ -1088,7 +1088,7 @@
    "country": "EUR",
    "impact": "Low",
    "title": "French Trade Balance",
-   "forecast": "-6.9B",
+   "forecast": "-6.4B",
    "previous": "-7.3B"
   },
   {
@@ -1104,7 +1104,7 @@
    "country": "USD",
    "impact": "Low",
    "title": "NFIB Small Business Index",
-   "forecast": "98.3",
+   "forecast": "98.0",
    "previous": "97.8"
   },
   {
@@ -1136,7 +1136,7 @@
    "country": "USD",
    "impact": "Low",
    "title": "Revised Nonfarm Productivity q/q",
-   "forecast": "4.3%",
+   "forecast": "4.5%",
    "previous": "3.6%"
   },
   {
@@ -1152,7 +1152,7 @@
    "country": "USD",
    "impact": "Low",
    "title": "Trade Balance",
-   "forecast": "-119.4B",
+   "forecast": "-119.3B",
    "previous": "-105.0B"
   },
   {
@@ -1252,6 +1252,14 @@
    "previous": ""
   },
   {
+   "date": "2026-12-09T05:00:00-05:00",
+   "country": "GBP",
+   "impact": "Low",
+   "title": "MPC Member Breeden Speaks",
+   "forecast": "",
+   "previous": ""
+  },
+  {
    "date": "2026-12-09T09:45:00-05:00",
    "country": "CAD",
    "impact": "High",
@@ -1272,7 +1280,7 @@
    "country": "USD",
    "impact": "Low",
    "title": "Existing Home Sales",
-   "forecast": "3.67B",
+   "forecast": "3.65B",
    "previous": "3.75M"
   },
   {
@@ -1280,7 +1288,7 @@
    "country": "USD",
    "impact": "Low",
    "title": "Final Wholesale Inventories m/m",
-   "forecast": "0.9%",
+   "forecast": "0.8%",
    "previous": "0.9%"
   },
   {
@@ -1360,7 +1368,7 @@
    "country": "JPY",
    "impact": "Low",
    "title": "PPI y/y",
-   "forecast": "7.2%",
+   "forecast": "7.1%",
    "previous": "7.1%"
   },
   {
@@ -1368,7 +1376,7 @@
    "country": "GBP",
    "impact": "Low",
    "title": "RICS House Price Balance",
-   "forecast": "-38%",
+   "forecast": "-37%",
    "previous": "-36%"
   },
   {
@@ -1464,7 +1472,7 @@
    "country": "USD",
    "impact": "Low",
    "title": "Unemployment Claims",
-   "forecast": "193K",
+   "forecast": "192K",
    "previous": "181K"
   },
   {
@@ -1488,7 +1496,7 @@
    "country": "USD",
    "impact": "Low",
    "title": "Federal Budget Balance",
-   "forecast": "",
+   "forecast": "-264.7B",
    "previous": "-404.1B"
   },
   {
@@ -1498,6 +1506,14 @@
    "title": "BusinessNZ Manufacturing Index",
    "forecast": "",
    "previous": "54.9"
+  },
+  {
+   "date": "2026-12-10T19:03:00-05:00",
+   "country": "AUD",
+   "impact": "Low",
+   "title": "Mid-Year Economic and Fiscal Outlook",
+   "forecast": "",
+   "previous": ""
   },
   {
    "date": "2026-12-11T02:00:00-05:00",
@@ -1512,7 +1528,7 @@
    "country": "GBP",
    "impact": "Low",
    "title": "Construction Output m/m",
-   "forecast": "-0.4%",
+   "forecast": "-0.3%",
    "previous": "0.8%"
   },
   {
@@ -1536,7 +1552,7 @@
    "country": "GBP",
    "impact": "Low",
    "title": "Industrial Production m/m",
-   "forecast": "0.0%",
+   "forecast": "-0.1%",
    "previous": "0.3%"
   },
   {
@@ -1544,7 +1560,7 @@
    "country": "GBP",
    "impact": "Low",
    "title": "Manufacturing Production m/m",
-   "forecast": "0.1%",
+   "forecast": "0.0%",
    "previous": "0.7%"
   },
   {
@@ -1560,7 +1576,7 @@
    "country": "EUR",
    "impact": "Low",
    "title": "Italian Industrial Production m/m",
-   "forecast": "-0.3%",
+   "forecast": "-0.2%",
    "previous": "1.2%"
   },
   {
