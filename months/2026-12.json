@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T10:56:21+00:00",
+ "updated": "2026-12-08T23:34:45+00:00",
  "weeks": [
   [
    "2026-11-29",
@@ -1132,12 +1132,20 @@
    "previous": "97.8"
   },
   {
+   "date": "2026-12-08T08:14:00-05:00",
+   "country": "USD",
+   "impact": "Low",
+   "title": "ADP Weekly Employment Change",
+   "forecast": "",
+   "previous": "21.0K"
+  },
+  {
    "date": "2026-12-08T08:15:00-05:00",
    "country": "USD",
    "impact": "Low",
    "title": "ADP Weekly Employment Change",
    "forecast": "",
-   "previous": ""
+   "previous": "16.5K"
   },
   {
    "date": "2026-12-08T08:16:00-05:00",
@@ -1178,6 +1186,14 @@
    "title": "Trade Balance",
    "forecast": "-119.3B",
    "previous": "-105.0B"
+  },
+  {
+   "date": "2026-12-08T09:30:00-05:00",
+   "country": "USD",
+   "impact": "Medium",
+   "title": "Treasury Sec Bessent Speaks",
+   "forecast": "",
+   "previous": ""
   },
   {
    "date": "2026-12-08T13:01:00-05:00",
@@ -1328,7 +1344,7 @@
    "country": "USD",
    "impact": "Low",
    "title": "Crude Oil Inventories",
-   "forecast": "",
+   "forecast": "1.5M",
    "previous": "3.3M"
   },
   {
@@ -1504,7 +1520,7 @@
    "country": "USD",
    "impact": "Low",
    "title": "Natural Gas Storage",
-   "forecast": "",
+   "forecast": "-27B",
    "previous": "-24B"
   },
   {
