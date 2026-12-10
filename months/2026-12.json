@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T23:34:45+00:00",
+ "updated": "2026-12-10T03:03:53+00:00",
  "weeks": [
   [
    "2026-11-29",
@@ -1320,7 +1320,7 @@
    "country": "USD",
    "impact": "Low",
    "title": "Existing Home Sales",
-   "forecast": "3.65B",
+   "forecast": "3.65M",
    "previous": "3.75M"
   },
   {
