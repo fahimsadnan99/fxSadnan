@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T07:37:04+00:00",
+ "updated": "2026-12-14T19:18:27+00:00",
  "weeks": [
   [
    "2026-11-29",
@@ -1782,6 +1782,22 @@
    "title": "SECO Consumer Climate",
    "forecast": "-40",
    "previous": "-45"
+  },
+  {
+   "date": "2026-12-14T04:02:00-05:00",
+   "country": "CNY",
+   "impact": "Low",
+   "title": "M2 Money Supply y/y",
+   "forecast": "7.1%",
+   "previous": "7.1%"
+  },
+  {
+   "date": "2026-12-14T04:02:00-05:00",
+   "country": "CNY",
+   "impact": "Low",
+   "title": "New Loans",
+   "forecast": "220B",
+   "previous": "-100B"
   },
   {
    "date": "2026-12-14T04:03:00-05:00",
