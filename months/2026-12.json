@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T15:25:46+00:00",
+ "updated": "2026-12-16T08:35:25+00:00",
  "weeks": [
   [
    "2026-11-29",
@@ -2200,6 +2200,14 @@
    "previous": "-0.77T"
   },
   {
+   "date": "2026-12-15T19:02:00-05:00",
+   "country": "AUD",
+   "impact": "Low",
+   "title": "MI Leading Index m/m",
+   "forecast": "",
+   "previous": "0.0%"
+  },
+  {
    "date": "2026-12-15T19:30:00-05:00",
    "country": "JPY",
    "impact": "Low",
@@ -2404,7 +2412,7 @@
    "country": "USD",
    "impact": "Low",
    "title": "Flash Services PMI",
-   "forecast": "54.4",
+   "forecast": "54.5",
    "previous": "54.7"
   },
   {
@@ -2420,7 +2428,7 @@
    "country": "USD",
    "impact": "Low",
    "title": "NAHB Housing Market Index",
-   "forecast": "26",
+   "forecast": "25",
    "previous": "25"
   },
   {
@@ -2428,7 +2436,7 @@
    "country": "USD",
    "impact": "Low",
    "title": "Crude Oil Inventories",
-   "forecast": "",
+   "forecast": "2.1M",
    "previous": "2.4M"
   },
   {
@@ -2528,6 +2536,14 @@
    "previous": "4.00%"
   },
   {
+   "date": "2026-12-17T07:00:00-05:00",
+   "country": "GBP",
+   "impact": "Low",
+   "title": "BOE Inflation Letter",
+   "forecast": "",
+   "previous": ""
+  },
+  {
    "date": "2026-12-17T08:15:00-05:00",
    "country": "EUR",
    "impact": "High",
@@ -2564,7 +2580,7 @@
    "country": "CAD",
    "impact": "Low",
    "title": "NHPI m/m",
-   "forecast": "",
+   "forecast": "-0.1%",
    "previous": "-0.2%"
   },
   {
@@ -2628,7 +2644,7 @@
    "country": "USD",
    "impact": "Low",
    "title": "Pending Home Sales m/m",
-   "forecast": "-0.1%",
+   "forecast": "0.2%",
    "previous": "-4.7%"
   },
   {
@@ -2636,7 +2652,7 @@
    "country": "USD",
    "impact": "Low",
    "title": "Natural Gas Storage",
-   "forecast": "",
+   "forecast": "-43B",
    "previous": "-23B"
   },
   {
@@ -2780,7 +2796,7 @@
    "country": "USD",
    "impact": "Low",
    "title": "Current Account",
-   "forecast": "-327B",
+   "forecast": "-328B",
    "previous": "-246B"
   },
   {
