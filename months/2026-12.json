@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T19:27:52+00:00",
+ "updated": "2026-12-18T05:25:22+00:00",
  "weeks": [
   [
    "2026-11-29",
@@ -2702,6 +2702,22 @@
    "title": "GfK Consumer Confidence",
    "forecast": "-21",
    "previous": "-22"
+  },
+  {
+   "date": "2026-12-17T21:53:00-05:00",
+   "country": "JPY",
+   "impact": "High",
+   "title": "BOJ Policy Rate",
+   "forecast": "<1.50%",
+   "previous": "<1.25%"
+  },
+  {
+   "date": "2026-12-17T21:53:00-05:00",
+   "country": "JPY",
+   "impact": "High",
+   "title": "Monetary Policy Statement",
+   "forecast": "",
+   "previous": ""
   },
   {
    "date": "2026-12-17T22:30:00-05:00",
