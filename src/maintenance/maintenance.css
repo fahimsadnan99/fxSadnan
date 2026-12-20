@@ -1,8 +1,10 @@
+/* Strong, high-contrast colours, but no neon glow and nothing that flashes. */
 .mt-wrap {
-  --mt-yellow: #e6b450;
-  --mt-red: #e0675f;
-  --mt-black: #141417;
-  --mt-ink: #e9e7e2;
+  --mt-amber: #f0b429;
+  --mt-tape: #e6a823;
+  --mt-red: #c8323a;
+  --mt-black: #111216;
+  --mt-ink: #f2f0ea;
 
   position: relative;
   min-height: 100vh;
@@ -12,9 +14,9 @@
   padding: 120px 18px;
   overflow: hidden;
   background:
-    radial-gradient(800px 520px at 50% 45%, rgba(224, 103, 95, 0.08), transparent 70%),
-    repeating-linear-gradient(-45deg, rgba(230, 180, 80, 0.018) 0 2px, transparent 2px 22px),
-    #0c0d10;
+    radial-gradient(900px 600px at 50% 50%, rgba(200, 50, 58, 0.14), transparent 70%),
+    repeating-linear-gradient(-45deg, rgba(240, 180, 41, 0.025) 0 2px, transparent 2px 22px),
+    #0b0c0f;
   font-family: 'Hind Siliguri', 'Inter', system-ui, sans-serif;
   color: var(--mt-ink);
   text-align: center;
@@ -23,33 +25,49 @@
 /* ---------- Construction tape ---------- */
 .mt-tape {
   position: absolute;
-  left: -10%;
-  width: 120%;
-  z-index: 1;
+  left: -15%;
+  width: 130%;
   padding: 10px 0;
   overflow: hidden;
-  background: repeating-linear-gradient(-45deg, #b8903f 0 26px, var(--mt-black) 26px 52px);
-  opacity: 0.85;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  background: repeating-linear-gradient(-45deg, var(--mt-tape) 0 26px, var(--mt-black) 26px 52px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
 
 .mt-tape-top {
+  z-index: 3;
   top: 34px;
   transform: rotate(-3deg);
 }
 
 .mt-tape-bottom {
+  z-index: 3;
   bottom: 34px;
   transform: rotate(3deg);
+}
+
+/* The X behind the card */
+.mt-tape-x1,
+.mt-tape-x2 {
+  z-index: 0;
+  top: 50%;
+}
+
+.mt-tape-x1 {
+  transform: translateY(-50%) rotate(-20deg);
+}
+
+.mt-tape-x2 {
+  transform: translateY(-50%) rotate(20deg);
 }
 
 .mt-tape-track {
   display: flex;
   width: max-content;
-  animation: mt-scroll 28s linear infinite;
+  animation: mt-scroll 32s linear infinite;
 }
 
-.mt-tape-bottom .mt-tape-track {
+.mt-tape-bottom .mt-tape-track,
+.mt-tape-x2 .mt-tape-track {
   animation-direction: reverse;
 }
 
@@ -58,7 +76,7 @@
   margin-right: 28px;
   padding: 4px 16px;
   background: var(--mt-black);
-  color: var(--mt-yellow);
+  color: var(--mt-tape);
   font-family: 'Space Grotesk', 'Hind Siliguri', system-ui, sans-serif;
   font-weight: 800;
   font-size: 1rem;
@@ -66,95 +84,87 @@
   white-space: nowrap;
 }
 
-/* ---------- Card ---------- */
-.mt-card {
+/* ---------- Card with hazard frame ---------- */
+.mt-frame {
   position: relative;
   z-index: 2;
   width: min(900px, 100%);
-  padding: clamp(28px, 5vw, 56px) clamp(18px, 5vw, 52px);
-  border: 2px solid rgba(230, 180, 80, 0.45);
-  border-radius: 22px;
-  background: rgba(18, 19, 23, 0.94);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  padding: 10px;
+  border-radius: 26px;
+  background: repeating-linear-gradient(-45deg, var(--mt-tape) 0 18px, var(--mt-black) 18px 36px);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
 }
 
-.mt-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
+.mt-card {
+  overflow: hidden;
+  border-radius: 18px;
+  background: #15161b;
+}
+
+.mt-alert {
   margin: 0;
-  padding: 8px 18px;
-  border-radius: 99px;
-  border: 1px solid rgba(224, 103, 95, 0.55);
-  background: rgba(224, 103, 95, 0.14);
-  color: #f0a39d;
+  padding: 14px 16px;
+  background: var(--mt-red);
+  color: #fff;
   font-family: 'Space Grotesk', 'Hind Siliguri', system-ui, sans-serif;
   font-weight: 800;
-  font-size: clamp(0.85rem, 2.4vw, 1.05rem);
-  letter-spacing: 0.06em;
+  font-size: clamp(0.95rem, 2.8vw, 1.3rem);
+  letter-spacing: 0.08em;
+  border-bottom: 4px solid #8f1d24;
 }
 
-.mt-dot {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--mt-red);
-  animation: mt-breathe 2.4s ease-in-out infinite;
+.mt-body {
+  padding: clamp(24px, 4.5vw, 48px) clamp(16px, 5vw, 52px) clamp(28px, 5vw, 52px);
 }
 
-.mt-icon {
-  margin: 22px auto 6px;
-  font-size: clamp(56px, 12vw, 84px);
-  line-height: 1;
-  animation: mt-bounce 1.2s ease-in-out infinite;
+.mt-sign {
+  display: block;
+  width: clamp(76px, 14vw, 108px);
+  margin: 0 auto 10px;
+  animation: mt-jolt 4s ease-in-out infinite;
 }
 
 .mt-title {
   margin: 0;
   font-weight: 700;
-  font-size: clamp(2.6rem, 10vw, 6rem);
-  line-height: 1.12;
-  color: #f3f1ec;
+  font-size: clamp(2.7rem, 10.5vw, 6.4rem);
+  line-height: 1.1;
+  color: var(--mt-ink);
 }
 
 .mt-title-hot {
   display: block;
-  color: var(--mt-yellow);
-  animation: mt-shake 5s ease-in-out infinite;
+  color: var(--mt-amber);
+  text-shadow: 0 5px 0 var(--mt-red);
 }
 
-.mt-big-en {
-  position: relative;
-  margin: 16px 0 0;
+/* Rubber stamp that lands once when the page opens */
+.mt-stamp {
+  display: inline-block;
+  margin: 26px 0 0;
+  padding: 6px 20px;
+  border: 5px solid var(--mt-red);
+  border-radius: 10px;
+  color: var(--mt-red);
   font-family: 'Space Grotesk', system-ui, sans-serif;
   font-weight: 800;
-  font-size: clamp(1.5rem, 6.4vw, 3.6rem);
-  letter-spacing: 0.05em;
-  line-height: 1.1;
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(224, 103, 95, 0.8);
-}
-
-.mt-big-en::after {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-  color: var(--mt-red);
-  -webkit-text-stroke: 0;
-  clip-path: inset(0 100% 0 0);
-  animation: mt-fill 6s ease-in-out infinite;
+  font-size: clamp(1.4rem, 6vw, 3.2rem);
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  transform: rotate(-4deg);
+  animation: mt-stamp 0.55s cubic-bezier(0.2, 1.6, 0.4, 1) 0.3s both;
 }
 
 .mt-text {
-  margin: 22px auto 0;
-  max-width: 640px;
+  margin: 24px auto 0;
+  max-width: 660px;
   font-size: clamp(1.08rem, 2.8vw, 1.35rem);
   line-height: 1.8;
-  color: #d6d4cf;
+  color: #dddad3;
 }
 
 .mt-text strong {
-  color: var(--mt-yellow);
+  color: var(--mt-amber);
 }
 
 /* ---------- Countdown ---------- */
@@ -166,54 +176,57 @@
 }
 
 .mt-unit {
-  min-width: clamp(64px, 17vw, 112px);
-  padding: 12px 6px 10px;
-  border: 1px solid rgba(230, 180, 80, 0.3);
-  border-radius: 14px;
-  background: #18191e;
+  min-width: clamp(66px, 17vw, 116px);
+  overflow: hidden;
+  border: 2px solid var(--mt-amber);
+  border-radius: 12px;
+  background: #0e0f13;
 }
 
 .mt-num {
   display: block;
+  padding: 10px 6px 6px;
   font-weight: 700;
-  font-size: clamp(1.9rem, 7vw, 3.2rem);
+  font-size: clamp(1.9rem, 7vw, 3.3rem);
   line-height: 1.1;
-  color: var(--mt-yellow);
+  color: var(--mt-amber);
   font-variant-numeric: tabular-nums;
 }
 
 .mt-label {
   display: block;
-  margin-top: 4px;
+  padding: 4px 0;
+  background: var(--mt-red);
+  color: #fff;
+  font-weight: 600;
   font-size: clamp(0.8rem, 2.2vw, 1rem);
-  color: #a9a7a1;
 }
 
 .mt-soon {
   margin: 0;
   font-weight: 700;
   font-size: clamp(1.6rem, 5vw, 2.4rem);
-  color: var(--mt-yellow);
+  color: var(--mt-amber);
 }
 
 /* ---------- Hazard progress bar ---------- */
 .mt-bar {
-  height: 18px;
-  max-width: 560px;
+  height: 22px;
+  max-width: 580px;
   margin: 30px auto 0;
-  border: 1px solid rgba(230, 180, 80, 0.45);
-  border-radius: 99px;
+  border: 2px solid var(--mt-amber);
+  border-radius: 6px;
   overflow: hidden;
-  background: #111215;
+  background: #0e0f13;
 }
 
 .mt-bar span {
   display: block;
   height: 100%;
   width: 72%;
-  background: repeating-linear-gradient(-45deg, #b8903f 0 12px, #1d1e23 12px 24px);
+  background: repeating-linear-gradient(-45deg, var(--mt-tape) 0 12px, var(--mt-black) 12px 24px);
   background-size: 34px 34px;
-  animation: mt-stripes 1.6s linear infinite;
+  animation: mt-stripes 1.4s linear infinite;
 }
 
 /* ---------- CTA ---------- */
@@ -222,26 +235,29 @@
   align-items: center;
   gap: 8px;
   margin-top: 32px;
-  padding: 16px 28px;
-  border-radius: 99px;
-  background: linear-gradient(90deg, #e6b450, #d98a4e);
-  color: #1b1408;
+  padding: 16px 30px;
+  border: 3px solid #111;
+  border-radius: 12px;
+  background: var(--mt-amber);
+  color: #111;
   font-weight: 700;
   font-size: clamp(1rem, 2.8vw, 1.15rem);
   text-decoration: none;
-  animation: mt-pulse 2.4s ease-out infinite;
+  box-shadow: 6px 6px 0 var(--mt-red);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .mt-btn:hover,
 .mt-btn:focus-visible {
-  transform: scale(1.04);
+  transform: translate(3px, 3px);
+  box-shadow: 3px 3px 0 var(--mt-red);
 }
 
 .mt-text-en {
-  margin: 22px auto 0;
+  margin: 24px auto 0;
   font-family: 'Inter', system-ui, sans-serif;
   font-size: 0.95rem;
-  color: #8d8b86;
+  color: #8f8c86;
 }
 
 /* ---------- Animations ---------- */
@@ -251,75 +267,40 @@
   }
 }
 
-@keyframes mt-breathe {
+@keyframes mt-jolt {
   0%,
+  80%,
   100% {
-    opacity: 1;
+    transform: rotate(0);
   }
-  50% {
-    opacity: 0.35;
-  }
-}
-
-@keyframes mt-bounce {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-4deg);
-  }
-  50% {
-    transform: translateY(-10px) rotate(4deg);
-  }
-}
-
-@keyframes mt-shake {
-  0%,
-  86%,
-  100% {
-    transform: translate(0, 0);
+  84% {
+    transform: rotate(-8deg);
   }
   88% {
-    transform: translate(-6px, 2px) rotate(-1deg);
-  }
-  90% {
-    transform: translate(6px, -2px) rotate(1deg);
+    transform: rotate(7deg);
   }
   92% {
-    transform: translate(-5px, 1px);
-  }
-  94% {
-    transform: translate(5px, -1px);
+    transform: rotate(-4deg);
   }
   96% {
-    transform: translate(-2px, 0);
+    transform: rotate(2deg);
   }
 }
 
-@keyframes mt-fill {
-  0%,
-  15% {
-    clip-path: inset(0 100% 0 0);
+@keyframes mt-stamp {
+  from {
+    opacity: 0;
+    transform: scale(2.4) rotate(-12deg);
   }
-  55%,
-  80% {
-    clip-path: inset(0 0 0 0);
-  }
-  100% {
-    clip-path: inset(0 0 0 100%);
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(-4deg);
   }
 }
 
 @keyframes mt-stripes {
   to {
     background-position: 34px 0;
-  }
-}
-
-@keyframes mt-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(230, 180, 80, 0.35);
-  }
-  100% {
-    box-shadow: 0 0 0 18px rgba(230, 180, 80, 0);
   }
 }
 
@@ -336,14 +317,17 @@
   .mt-tape-track span {
     font-size: 0.82rem;
   }
+  .mt-frame {
+    padding: 7px;
+  }
+  .mt-stamp {
+    border-width: 4px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .mt-wrap *,
-  .mt-card {
+  .mt-wrap *::after {
     animation: none !important;
-  }
-  .mt-big-en::after {
-    clip-path: none;
   }
 }
