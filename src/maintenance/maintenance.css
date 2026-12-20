@@ -1,0 +1,172 @@
+.mt-wrap {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 32px 20px;
+  overflow: hidden;
+  background:
+    radial-gradient(900px 500px at 50% -10%, rgba(46, 230, 166, 0.14), transparent 70%),
+    radial-gradient(700px 400px at 100% 110%, rgba(224, 180, 90, 0.12), transparent 70%),
+    var(--bg);
+  font-family: 'Hind Siliguri', 'Inter', system-ui, sans-serif;
+  text-align: center;
+}
+
+.mt-glow {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at center, #000 30%, transparent 75%);
+  pointer-events: none;
+}
+
+.mt-card {
+  position: relative;
+  width: min(820px, 100%);
+  padding: clamp(32px, 6vw, 64px) clamp(22px, 5vw, 56px);
+  border: 1px solid var(--border-strong);
+  border-radius: 28px;
+  background: rgba(13, 20, 36, 0.72);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-lg);
+}
+
+.mt-icon {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  box-shadow: var(--glow);
+}
+
+.mt-gear {
+  font-size: 46px;
+  line-height: 1;
+  color: var(--accent);
+  animation: mt-spin 6s linear infinite;
+}
+
+.mt-brand {
+  margin: 0 0 8px;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  font-size: 0.95rem;
+}
+
+.mt-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 9vw, 5.6rem);
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.mt-title span {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.mt-en {
+  margin: 14px 0 0;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.25rem, 4vw, 2.1rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.mt-text {
+  margin: 26px auto 0;
+  max-width: 620px;
+  font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+  line-height: 1.8;
+  color: var(--text);
+}
+
+.mt-text strong {
+  color: var(--accent);
+}
+
+.mt-text-en {
+  margin: 10px auto 0;
+  max-width: 620px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.98rem;
+  color: var(--muted);
+}
+
+.mt-bar {
+  position: relative;
+  height: 8px;
+  max-width: 420px;
+  margin: 30px auto 0;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+
+.mt-bar span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  animation: mt-slide 2.4s ease-in-out infinite;
+}
+
+.mt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 32px;
+  padding: 14px 26px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: var(--on-accent);
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mt-btn:hover,
+.mt-btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(46, 230, 166, 0.3);
+}
+
+@keyframes mt-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mt-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-gear,
+  .mt-bar span {
+    animation: none;
+  }
+}
