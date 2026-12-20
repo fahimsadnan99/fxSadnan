@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import Logo from '../components/Logo'
 import { MAINTENANCE_UNTIL } from '../config'
 import './maintenance.css'
 
@@ -8,9 +9,9 @@ const REOPEN_AT = new Date(MAINTENANCE_UNTIL).getTime()
 const PROGRESS = 72
 
 const TASKS = [
-  ['নতুন লেসন ও কোর্স', 90, 'প্রায় শেষ'],
-  ['নতুন ট্রেডিং স্ট্র্যাটেজি', 70, 'চলছে'],
-  ['আরও দ্রুত ওয়েবসাইট', 55, 'চলছে'],
+  ['নতুন লেসন ও কোর্স', 90],
+  ['নতুন ট্রেডিং স্ট্র্যাটেজি', 70],
+  ['আরও দ্রুত ওয়েবসাইট', 55],
 ]
 
 const STATUS_LINES = [
@@ -32,7 +33,8 @@ const TICKER = [
   ['EUR/JPY', 'up'],
 ]
 
-const SYMBOLS = ['$', '€', '£', '¥', '₿', '৳', '▲', '▼', '▲']
+const FIELD_SYMBOLS = ['$', '€', '£', '¥', '₿', '৳', '▲', '▼', '▲']
+const ORBIT_SYMBOLS = ['$', '৳', '€', '₿', '£', '¥']
 
 const BN_DIGITS = '০১২৩৪৫৬৭৮৯'
 const toBn = (n, pad = 2) =>
@@ -62,10 +64,10 @@ function SymbolField() {
         x: Math.random() * w,
         y: y ?? Math.random() * h,
         z,
-        s: SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)],
-        vx: (Math.random() - 0.5) * 0.25,
-        vy: -(0.2 + z * 0.6),
-        size: 12 + z * 24,
+        s: FIELD_SYMBOLS[Math.floor(Math.random() * FIELD_SYMBOLS.length)],
+        vx: (Math.random() - 0.5) * 0.2,
+        vy: -(0.15 + z * 0.5),
+        size: 11 + z * 22,
       }
     }
 
@@ -76,7 +78,7 @@ function SymbolField() {
       canvas.width = w * dpr
       canvas.height = h * dpr
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      parts = Array.from({ length: Math.round(Math.min(80, (w * h) / 20000)) }, () => spawn())
+      parts = Array.from({ length: Math.round(Math.min(64, (w * h) / 24000)) }, () => spawn())
     }
 
     const tint = (p, a) =>
@@ -85,14 +87,12 @@ function SymbolField() {
     const draw = () => {
       ctx.clearRect(0, 0, w, h)
 
+      ctx.lineWidth = 1
       for (let i = 0; i < parts.length; i++) {
         for (let j = i + 1; j < parts.length; j++) {
-          const dx = parts[i].x - parts[j].x
-          const dy = parts[i].y - parts[j].y
-          const d = Math.hypot(dx, dy)
-          if (d < 130) {
-            ctx.strokeStyle = `rgba(46, 230, 166, ${(1 - d / 130) * 0.13})`
-            ctx.lineWidth = 1
+          const d = Math.hypot(parts[i].x - parts[j].x, parts[i].y - parts[j].y)
+          if (d < 120) {
+            ctx.strokeStyle = `rgba(46, 230, 166, ${(1 - d / 120) * 0.1})`
             ctx.beginPath()
             ctx.moveTo(parts[i].x, parts[i].y)
             ctx.lineTo(parts[j].x, parts[j].y)
@@ -120,7 +120,7 @@ function SymbolField() {
         if (p.x > w + 40) p.x = -40
 
         ctx.font = `700 ${p.size}px "Space Grotesk", "Hind Siliguri", system-ui, sans-serif`
-        ctx.fillStyle = tint(p, 0.12 + p.z * 0.42)
+        ctx.fillStyle = tint(p, 0.08 + p.z * 0.3)
         ctx.fillText(p.s, p.x, p.y)
       }
 
@@ -153,7 +153,7 @@ function SymbolField() {
   return <canvas ref={ref} className="mt-field" aria-hidden="true" />
 }
 
-// Tilts the card toward the pointer and moves its glowing edge to where the pointer is.
+// Leans the dial toward the pointer for a little depth.
 function useTilt() {
   const ref = useRef(null)
 
@@ -163,12 +163,10 @@ function useTilt() {
 
     const onMove = (e) => {
       const r = el.getBoundingClientRect()
-      const px = (e.clientX - r.left) / r.width
-      const py = (e.clientY - r.top) / r.height
-      el.style.setProperty('--rx', `${(0.5 - Math.min(1, Math.max(0, py))) * 4}deg`)
-      el.style.setProperty('--ry', `${(Math.min(1, Math.max(0, px)) - 0.5) * 6}deg`)
-      el.style.setProperty('--sx', `${px * 100}%`)
-      el.style.setProperty('--sy', `${py * 100}%`)
+      const px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width))
+      const py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))
+      el.style.setProperty('--rx', `${(0.5 - py) * 14}deg`)
+      el.style.setProperty('--ry', `${(px - 0.5) * 14}deg`)
     }
     const onLeave = () => {
       el.style.setProperty('--rx', '0deg')
@@ -218,7 +216,7 @@ function StatusLine() {
     return () => clearInterval(id)
   }, [])
   return (
-    <p className="mt-status-line" aria-live="off">
+    <p className="mt-status-line">
       <span className="mt-prompt" aria-hidden="true">
         &gt;_
       </span>
@@ -227,6 +225,88 @@ function StatusLine() {
       </span>
       <span className="mt-caret" aria-hidden="true" />
     </p>
+  )
+}
+
+// The centrepiece: a trading-clock dial. Days left in the middle, upgrade progress on the arc,
+// currency symbols in orbit and a dot that steps once a second.
+function Dial({ days, seconds }) {
+  const r = 150
+  const length = 2 * Math.PI * r
+  const ticks = Array.from({ length: 120 }, (_, i) => i)
+  const tilt = useTilt()
+
+  return (
+    <div className="mt-dial" ref={tilt}>
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <defs>
+          <linearGradient id="mt-arc" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#2ee6a6" />
+            <stop offset="100%" stopColor="#e0b45a" />
+          </linearGradient>
+          <radialGradient id="mt-core" cx="50%" cy="40%" r="60%">
+            <stop offset="0%" stopColor="#13213a" />
+            <stop offset="100%" stopColor="#070c18" />
+          </radialGradient>
+        </defs>
+
+        <g className="mt-ticks">
+          {ticks.map((i) => (
+            <line
+              key={i}
+              x1="200"
+              y1={i % 10 === 0 ? 4 : 10}
+              x2="200"
+              y2="20"
+              className={i % 10 === 0 ? 'mt-tick-major' : 'mt-tick-minor'}
+              transform={`rotate(${i * 3} 200 200)`}
+            />
+          ))}
+        </g>
+
+        <circle className="mt-arc-track" cx="200" cy="200" r={r} />
+        <circle
+          className="mt-arc"
+          cx="200"
+          cy="200"
+          r={r}
+          style={{ '--len': length, '--off': length * (1 - PROGRESS / 100) }}
+          transform="rotate(-90 200 200)"
+        />
+
+        <g className="mt-orbit">
+          <circle className="mt-orbit-ring" cx="200" cy="200" r="118" />
+          {ORBIT_SYMBOLS.map((s, i) => {
+            const a = (i / ORBIT_SYMBOLS.length) * Math.PI * 2
+            return (
+              <g key={s} transform={`translate(${200 + Math.cos(a) * 118} ${200 + Math.sin(a) * 118})`}>
+                <circle className="mt-orbit-dot" r="15" />
+                <text className="mt-orbit-sym" textAnchor="middle" dominantBaseline="central">
+                  {s}
+                </text>
+              </g>
+            )
+          })}
+        </g>
+
+        <circle className="mt-core" cx="200" cy="200" r="96" />
+        <g className="mt-sweep" style={{ transform: `rotate(${seconds * 6}deg)` }}>
+          <circle className="mt-sweep-dot" cx="200" cy="96" r="4.5" />
+        </g>
+      </svg>
+
+      <div className="mt-dial-center">
+        <span className="mt-dial-top">সেশন আবার খুলবে</span>
+        <span key={days} className="mt-dial-days">
+          {toBn(days)}
+        </span>
+        <span className="mt-dial-unit">দিন বাকি</span>
+      </div>
+
+      <span className="mt-dial-tag">
+        ▲ {toBn(PROGRESS)}% <small>আপগ্রেড</small>
+      </span>
+    </div>
   )
 }
 
@@ -240,30 +320,6 @@ function FlipUnit({ value, label }) {
         </span>
       </span>
       <span className="mt-label">{label}</span>
-    </div>
-  )
-}
-
-function ProgressRing({ value }) {
-  const r = 52
-  const length = 2 * Math.PI * r
-  return (
-    <div className="mt-ring" style={{ '--len': length, '--off': length * (1 - value / 100) }}>
-      <svg viewBox="0 0 140 140" aria-hidden="true">
-        <defs>
-          <linearGradient id="mt-ring-grad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#2ee6a6" />
-            <stop offset="100%" stopColor="#e0b45a" />
-          </linearGradient>
-        </defs>
-        <circle className="mt-ring-orbit" cx="70" cy="70" r="66" />
-        <circle className="mt-ring-track" cx="70" cy="70" r={r} />
-        <circle className="mt-ring-arc" cx="70" cy="70" r={r} />
-      </svg>
-      <div className="mt-ring-text">
-        <strong>{toBn(value)}%</strong>
-        <span>আপগ্রেড</span>
-      </div>
     </div>
   )
 }
@@ -289,19 +345,11 @@ function Ticker() {
 // Shown instead of the whole site while maintenance is on (see src/config.js and src/main.jsx).
 export default function Maintenance() {
   const { done, days, hours, minutes, seconds } = useCountdown(REOPEN_AT)
-  const shell = useTilt()
 
   // A visitor who has this page open when the time is up gets the real site without refreshing.
   useEffect(() => {
     if (done) window.location.reload()
   }, [done])
-
-  const units = [
-    [days, 'দিন'],
-    [hours, 'ঘণ্টা'],
-    [minutes, 'মিনিট'],
-    [seconds, 'সেকেন্ড'],
-  ]
 
   return (
     <main className="mt-wrap" lang="bn">
@@ -309,87 +357,80 @@ export default function Maintenance() {
       <div className="mt-aurora mt-aurora-2" aria-hidden="true" />
       <div className="mt-floor" aria-hidden="true" />
       <SymbolField />
-      <Ticker />
 
-      <div className="mt-shell" ref={shell}>
-        <section className="mt-card">
-          <header className="mt-term">
-            <span className="mt-dots" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
-            <span className="mt-term-name" lang="en">
-              FxSadnan · Terminal
-            </span>
-            <span className="mt-status" lang="en">
-              <span className="mt-status-dot" aria-hidden="true" />
-              MAINTENANCE
-            </span>
-          </header>
+      <header className="mt-nav">
+        <Logo size="md" />
+        <span className="mt-badge" lang="en">
+          <span className="mt-badge-dot" aria-hidden="true" />
+          Under Maintenance
+        </span>
+      </header>
 
-          <p className="mt-alert">
-            ⚠ সব পেজ সাময়িকভাবে বন্ধ <span lang="en">· ALL PAGES TEMPORARILY CLOSED</span>
+      <div className="mt-hero">
+        <section className="mt-copy">
+          <p className="mt-alert">⚠ সব পেজ সাময়িকভাবে বন্ধ</p>
+
+          <p className="mt-kicker" lang="en">
+            Under Maintenance
           </p>
 
-          <div className="mt-body">
-            <p className="mt-kicker" lang="en">
-              Under Maintenance
-            </p>
+          <h1 className="mt-title">
+            <span className="mt-line">
+              <Words text="ওয়েবসাইট" start={0.2} />
+            </span>
+            <span className="mt-line mt-line-hot">
+              <Words text="আপডেট চলছে" start={0.4} />
+            </span>
+          </h1>
 
-            <h1 className="mt-title">
-              <span className="mt-line">
-                <Words text="ওয়েবসাইট" start={0.25} />
-              </span>
-              <span className="mt-line mt-line-hot">
-                <Words text="আপডেট চলছে" start={0.45} />
-              </span>
-            </h1>
+          <StatusLine />
 
-            <StatusLine />
+          <p className="mt-text">
+            মার্কেট কখনো থামে না, আমরাও না। নতুন লেসন, নতুন স্ট্র্যাটেজি আর আরও শক্তিশালী ফিচার নিয়ে
+            ওয়েবসাইট আপগ্রেড হচ্ছে। <strong>প্রায় ১ মাস পর</strong> নতুন রূপে আবার দেখা হবে।
+          </p>
 
-            <p className="mt-text">
-              মার্কেট কখনো থামে না, আমরাও না। নতুন লেসন, নতুন স্ট্র্যাটেজি আর আরও শক্তিশালী ফিচার নিয়ে
-              ওয়েবসাইট আপগ্রেড হচ্ছে। <strong>প্রায় ১ মাস পর</strong> আবার দেখা হবে।
-            </p>
+          <ul className="mt-tasks">
+            {TASKS.map(([label, pct], i) => (
+              <li key={label} style={{ '--d': `${0.9 + i * 0.15}s` }}>
+                <div className="mt-task-row">
+                  <span>{label}</span>
+                  <span className="mt-task-pct">{toBn(pct)}%</span>
+                </div>
+                <div className="mt-task-bar" aria-hidden="true">
+                  <span style={{ width: `${pct}%` }} />
+                </div>
+              </li>
+            ))}
+          </ul>
 
-            <div className="mt-upgrade">
-              <ProgressRing value={PROGRESS} />
-              <ul className="mt-tasks">
-                {TASKS.map(([label, pct, state]) => (
-                  <li key={label}>
-                    <div className="mt-task-row">
-                      <span>{label}</span>
-                      <span className="mt-task-state">{state}</span>
-                    </div>
-                    <div className="mt-task-bar" aria-hidden="true">
-                      <span style={{ width: `${pct}%` }} />
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <a className="mt-btn" href={TELEGRAM} target="_blank" rel="noopener noreferrer">
+            <span className="mt-btn-shine" aria-hidden="true" />
+            আপডেট মিস করবেন না, টেলিগ্রামে জয়েন করুন <span aria-hidden="true">↗</span>
+          </a>
+        </section>
 
-            <p className="mt-count-title">সেশন আবার খুলবে</p>
-            <div className="mt-count" role="timer" aria-label="ওয়েবসাইট আবার চালু হতে বাকি">
-              {done ? (
-                <p className="mt-soon">খুব শিগগিরই ফিরছি!</p>
-              ) : (
-                units.map(([value, label]) => <FlipUnit key={label} value={value} label={label} />)
-              )}
-            </div>
-
-            <a className="mt-btn" href={TELEGRAM} target="_blank" rel="noopener noreferrer">
-              <span className="mt-btn-shine" aria-hidden="true" />
-              আপডেট মিস করবেন না, টেলিগ্রামে জয়েন করুন <span aria-hidden="true">↗</span>
-            </a>
-
-            <p className="mt-text-en" lang="en">
-              The site is under maintenance for a major upgrade. Back in about one month.
-            </p>
+        <section className="mt-clock" aria-label="ওয়েবসাইট আবার চালু হতে বাকি">
+          <Dial days={days} seconds={seconds} />
+          <div className="mt-count" role="timer">
+            <FlipUnit value={hours} label="ঘণ্টা" />
+            <span className="mt-colon" aria-hidden="true">
+              :
+            </span>
+            <FlipUnit value={minutes} label="মিনিট" />
+            <span className="mt-colon" aria-hidden="true">
+              :
+            </span>
+            <FlipUnit value={seconds} label="সেকেন্ড" />
           </div>
         </section>
       </div>
+
+      <p className="mt-foot" lang="en">
+        The site is under maintenance for a major upgrade. Back in about one month.
+      </p>
+
+      <Ticker />
     </main>
   )
 }
