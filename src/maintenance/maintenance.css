@@ -1,7 +1,7 @@
-/* Trading-terminal look in the site's own palette: dark navy, bull green, bear red, gold. */
+/* Trading-terminal look in the site's own palette: dark navy, bull green, bear red, gold.
+   Motion is slow and soft: nothing flashes. */
 .mt-wrap {
-  --mt-bg: #060a13;
-  --mt-panel: rgba(12, 19, 35, 0.82);
+  --mt-bg: #050911;
   --mt-line: rgba(255, 255, 255, 0.09);
   --mt-green: #16c784;
   --mt-accent: #2ee6a6;
@@ -12,21 +12,70 @@
   --mt-muted: #8a97ad;
 
   position: relative;
+  isolation: isolate;
   min-height: 100vh;
   min-height: 100dvh;
   display: grid;
   place-items: center;
-  padding: 88px 18px 56px;
+  padding: 92px 18px 60px;
   overflow: hidden;
-  background:
-    radial-gradient(900px 520px at 50% 0%, rgba(46, 230, 166, 0.12), transparent 70%),
-    radial-gradient(700px 480px at 100% 100%, rgba(224, 180, 90, 0.1), transparent 70%),
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 100% 56px,
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 56px 100%,
-    var(--mt-bg);
+  background: radial-gradient(1200px 700px at 50% 30%, #0b1426, var(--mt-bg) 70%);
   font-family: 'Hind Siliguri', 'Inter', system-ui, sans-serif;
   color: var(--mt-ink);
   text-align: center;
+}
+
+/* ---------- Background layers ---------- */
+.mt-aurora {
+  position: absolute;
+  z-index: -1;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+.mt-aurora-1 {
+  top: -32vmax;
+  left: -18vmax;
+  background: rgba(22, 199, 132, 0.32);
+  animation: mt-float-a 20s ease-in-out infinite alternate;
+}
+
+.mt-aurora-2 {
+  right: -22vmax;
+  bottom: -36vmax;
+  background: rgba(224, 180, 90, 0.22);
+  animation: mt-float-b 24s ease-in-out infinite alternate;
+}
+
+.mt-floor {
+  position: absolute;
+  z-index: -1;
+  left: -50%;
+  right: -50%;
+  bottom: 0;
+  height: 58%;
+  background-image:
+    linear-gradient(rgba(46, 230, 166, 0.32) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(46, 230, 166, 0.32) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(520px) rotateX(64deg);
+  transform-origin: 50% 100%;
+  mask-image: linear-gradient(to top, #000 0%, transparent 85%);
+  -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 85%);
+  animation: mt-floor 2.8s linear infinite;
+  pointer-events: none;
+}
+
+.mt-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 /* ---------- Ticker ---------- */
@@ -38,7 +87,8 @@
   z-index: 3;
   overflow: hidden;
   border-bottom: 1px solid var(--mt-line);
-  background: rgba(8, 13, 25, 0.92);
+  background: rgba(6, 11, 22, 0.88);
+  backdrop-filter: blur(8px);
 }
 
 .mt-ticker-track {
@@ -56,7 +106,6 @@
   font-size: 0.9rem;
   letter-spacing: 0.06em;
   white-space: nowrap;
-  color: var(--mt-ink);
 }
 
 .mt-tick-up {
@@ -71,55 +120,45 @@
   color: var(--mt-gold);
 }
 
-/* ---------- Background chart ---------- */
-.mt-bg-chart {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  z-index: 0;
-  width: 200%;
-  height: 55%;
-  opacity: 0.14;
-  animation: mt-drift 90s linear infinite;
-}
+/* ---------- Card: glowing edge that follows the pointer, gentle 3D tilt ---------- */
+.mt-shell {
+  --sx: 50%;
+  --sy: 0%;
+  --rx: 0deg;
+  --ry: 0deg;
 
-/* ---------- Candles ---------- */
-.mt-bg-chart line {
-  stroke-width: 1.5;
-}
-
-.mt-bull line {
-  stroke: var(--mt-green);
-}
-
-.mt-bull rect {
-  fill: var(--mt-green);
-}
-
-.mt-bear line {
-  stroke: var(--mt-red);
-}
-
-.mt-bear rect {
-  fill: var(--mt-red);
-}
-
-/* ---------- Card ---------- */
-.mt-card {
   position: relative;
   z-index: 2;
   width: min(860px, 100%);
+  padding: 1.5px;
+  border-radius: 26px;
+  background:
+    radial-gradient(520px circle at var(--sx) var(--sy), rgba(46, 230, 166, 0.75), rgba(224, 180, 90, 0.35) 35%, transparent 70%),
+    rgba(255, 255, 255, 0.1);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.65);
+  transform: perspective(1600px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.35s ease-out;
+  animation: mt-rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.mt-card {
+  position: relative;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 24px;
-  background: var(--mt-panel);
-  backdrop-filter: blur(14px);
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.06) inset,
-    0 30px 80px rgba(0, 0, 0, 0.6);
+  border-radius: 25px;
+  background: rgba(9, 15, 29, 0.9);
+  backdrop-filter: blur(16px);
+}
+
+.mt-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(480px circle at var(--sx) var(--sy), rgba(46, 230, 166, 0.07), transparent 60%);
+  pointer-events: none;
 }
 
 .mt-term {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -180,7 +219,28 @@
   animation: mt-breathe 2.4s ease-in-out infinite;
 }
 
+/* ---------- Alert strip ---------- */
+.mt-alert {
+  position: relative;
+  margin: 0;
+  padding: 11px 16px;
+  background: linear-gradient(90deg, rgba(234, 57, 67, 0.06), rgba(234, 57, 67, 0.26), rgba(234, 57, 67, 0.06));
+  border-bottom: 1px solid rgba(234, 57, 67, 0.45);
+  color: #ffb3b7;
+  font-weight: 700;
+  font-size: clamp(0.92rem, 2.5vw, 1.08rem);
+  letter-spacing: 0.03em;
+}
+
+.mt-alert span {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.88em;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- Heading ---------- */
 .mt-body {
+  position: relative;
   padding: clamp(28px, 5vw, 52px) clamp(18px, 5vw, 56px) clamp(30px, 5vw, 52px);
 }
 
@@ -196,6 +256,7 @@
   letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--mt-gold);
+  animation: mt-fade 1s ease-out 0.1s both;
 }
 
 .mt-kicker::before,
@@ -215,17 +276,61 @@
   margin: 14px 0 0;
   font-weight: 700;
   font-size: clamp(2.7rem, 10vw, 6rem);
-  line-height: 1.12;
-  color: var(--mt-ink);
+  line-height: 1.14;
 }
 
-.mt-title-hot {
+.mt-line {
   display: block;
+}
+
+.mt-word {
+  display: inline-block;
+  margin: 0 0.12em;
   padding-bottom: 0.08em;
-  background: linear-gradient(90deg, var(--mt-accent) 10%, var(--mt-gold) 90%);
+  animation: mt-word 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d) both;
+}
+
+.mt-line-hot .mt-word {
+  background: linear-gradient(100deg, var(--mt-accent) 0%, #9fdc8a 45%, var(--mt-gold) 100%);
+  background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation:
+    mt-word 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d) both,
+    mt-sheen 6s ease-in-out 1.5s infinite alternate;
+}
+
+/* ---------- Terminal status line ---------- */
+.mt-status-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 8px 16px;
+  border: 1px solid rgba(46, 230, 166, 0.25);
+  border-radius: 10px;
+  background: rgba(46, 230, 166, 0.06);
+  font-size: clamp(0.95rem, 2.6vw, 1.08rem);
+  color: var(--mt-accent);
+}
+
+.mt-prompt {
+  font-family: 'Space Grotesk', monospace;
+  font-weight: 700;
+  color: var(--mt-gold);
+}
+
+.mt-status-text {
+  animation: mt-type-in 0.6s ease-out both;
+}
+
+.mt-caret {
+  width: 9px;
+  height: 1.1em;
+  border-radius: 1px;
+  background: var(--mt-accent);
+  animation: mt-breathe 1.2s ease-in-out infinite;
 }
 
 .mt-text {
@@ -240,35 +345,17 @@
   color: var(--mt-gold-light);
 }
 
-/* ---------- Alert strip ---------- */
-.mt-alert {
-  margin: 0;
-  padding: 11px 16px;
-  background: linear-gradient(90deg, rgba(234, 57, 67, 0.08), rgba(234, 57, 67, 0.28), rgba(234, 57, 67, 0.08));
-  border-bottom: 1px solid rgba(234, 57, 67, 0.45);
-  color: #ffb3b7;
-  font-weight: 700;
-  font-size: clamp(0.92rem, 2.5vw, 1.08rem);
-  letter-spacing: 0.03em;
-}
-
-.mt-alert span {
-  font-family: 'Space Grotesk', system-ui, sans-serif;
-  font-size: 0.88em;
-  letter-spacing: 0.08em;
-}
-
 /* ---------- Upgrade ring + task list ---------- */
 .mt-upgrade {
   display: flex;
   align-items: center;
   gap: clamp(20px, 4vw, 40px);
   max-width: 640px;
-  margin: 32px auto 0;
+  margin: 30px auto 0;
   padding: clamp(18px, 3vw, 26px);
   border: 1px solid var(--mt-line);
   border-radius: 20px;
-  background: linear-gradient(135deg, rgba(22, 199, 132, 0.07), rgba(6, 10, 19, 0.7) 60%);
+  background: linear-gradient(135deg, rgba(22, 199, 132, 0.08), rgba(5, 9, 17, 0.6) 60%);
   text-align: left;
 }
 
@@ -308,7 +395,7 @@
   stroke-linecap: round;
   stroke-dasharray: var(--len);
   stroke-dashoffset: var(--off);
-  animation: mt-ring-fill 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: mt-ring-fill 2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s both;
 }
 
 .mt-ring-text {
@@ -373,11 +460,11 @@
     linear-gradient(90deg, var(--mt-green), var(--mt-gold));
   background-size: 23px 23px, 100% 100%;
   animation:
-    mt-fill 1.6s ease-out both,
+    mt-fill 1.8s ease-out 0.8s both,
     mt-stripes 1.2s linear infinite;
 }
 
-/* ---------- Countdown ---------- */
+/* ---------- Flip-clock countdown ---------- */
 .mt-count-title {
   margin: 30px 0 12px;
   font-size: 1rem;
@@ -394,11 +481,30 @@
 
 .mt-unit {
   min-width: clamp(66px, 17vw, 112px);
-  padding: 12px 6px 10px;
+}
+
+.mt-flip {
+  position: relative;
+  display: block;
+  padding: 12px 6px;
+  overflow: hidden;
   border: 1px solid var(--mt-line);
-  border-top: 3px solid var(--mt-green);
   border-radius: 14px;
-  background: linear-gradient(180deg, rgba(22, 199, 132, 0.08), rgba(6, 10, 19, 0.6));
+  background: linear-gradient(180deg, #16223a 0%, #111a2e 49.5%, #0b1324 50.5%, #0e172a 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 12px 24px rgba(0, 0, 0, 0.35);
+  perspective: 300px;
+}
+
+.mt-flip::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.55);
 }
 
 .mt-num {
@@ -408,11 +514,13 @@
   line-height: 1.1;
   color: var(--mt-ink);
   font-variant-numeric: tabular-nums;
+  transform-origin: 50% 50%;
+  animation: mt-flip 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) both;
 }
 
 .mt-label {
   display: block;
-  margin-top: 4px;
+  margin-top: 8px;
   font-size: clamp(0.8rem, 2.2vw, 0.98rem);
   color: var(--mt-muted);
 }
@@ -426,11 +534,13 @@
 
 /* ---------- CTA ---------- */
 .mt-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   margin-top: 34px;
   padding: 15px 30px;
+  overflow: hidden;
   border-radius: 99px;
   background: linear-gradient(90deg, var(--mt-green), var(--mt-accent));
   color: #04110c;
@@ -447,6 +557,18 @@
   box-shadow: 0 14px 36px rgba(22, 199, 132, 0.35);
 }
 
+.mt-btn-shine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -40%;
+  width: 30%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg);
+  animation: mt-shine 4s ease-in-out 2s infinite;
+  pointer-events: none;
+}
+
 .mt-text-en {
   margin: 22px auto 0;
   font-family: 'Inter', system-ui, sans-serif;
@@ -461,9 +583,65 @@
   }
 }
 
-@keyframes mt-drift {
+@keyframes mt-floor {
   to {
-    transform: translateX(-50%);
+    background-position: 0 64px;
+  }
+}
+
+@keyframes mt-float-a {
+  to {
+    translate: 14vmax 10vmax;
+  }
+}
+
+@keyframes mt-float-b {
+  to {
+    translate: -12vmax -8vmax;
+  }
+}
+
+/* Uses the translate property so it does not fight the tilt transform. */
+@keyframes mt-rise {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes mt-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes mt-word {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(0.45em) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@keyframes mt-sheen {
+  to {
+    background-position: 100% 0;
+  }
+}
+
+@keyframes mt-type-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
   }
 }
 
@@ -473,7 +651,18 @@
     opacity: 1;
   }
   50% {
-    opacity: 0.35;
+    opacity: 0.3;
+  }
+}
+
+@keyframes mt-flip {
+  from {
+    opacity: 0.2;
+    transform: rotateX(-90deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotateX(0);
   }
 }
 
@@ -498,6 +687,16 @@
 @keyframes mt-stripes {
   to {
     background-position: 23px 0, 0 0;
+  }
+}
+
+@keyframes mt-shine {
+  0%,
+  60% {
+    left: -40%;
+  }
+  100% {
+    left: 130%;
   }
 }
 
@@ -533,5 +732,6 @@
   .mt-wrap *::before,
   .mt-wrap *::after {
     animation: none !important;
+    transition: none !important;
   }
 }
