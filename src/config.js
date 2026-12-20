@@ -1,3 +1,9 @@
+// MAINTENANCE MODE (chalu kora hoyeche 2026-12-20, ~1 mash er jonno).
+// true  = puro site er jaygay shudhu "Website Under Maintenance" page dekhay; kono page/route e dhoka jay na.
+// false = site ager moto shob page shoho normal chole (baki code kichui bodlano hoyni).
+// Bondho korte: false kore `npm run build` + deploy.
+export const MAINTENANCE_MODE = true
+
 // false = login chhara jekeu dashboard/editor e dhukte parbe (shudhu blog likhar shomoy er jonno).
 export const ADMIN_LOCK = true
 

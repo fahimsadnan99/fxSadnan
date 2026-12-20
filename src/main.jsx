@@ -2,13 +2,22 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import './binary.css'
+import { MAINTENANCE_MODE } from './config'
 
 const root = createRoot(document.getElementById('root'))
 const configured = import.meta.env.VITE_FIREBASE_API_KEY && import.meta.env.VITE_FIREBASE_PROJECT_ID
 
-// Without Firebase keys, getAuth() throws on import and the page stays blank,
-// so show setup instructions instead of loading the app.
-if (!configured) {
+// Maintenance mode replaces every route with one page and never loads the app itself.
+if (MAINTENANCE_MODE) {
+  const { default: Maintenance } = await import('./maintenance/Maintenance.jsx')
+  root.render(
+    <StrictMode>
+      <Maintenance />
+    </StrictMode>,
+  )
+} else if (!configured) {
+  // Without Firebase keys, getAuth() throws on import and the page stays blank,
+  // so show setup instructions instead of loading the app.
   root.render(
     <main className="container narrow page-pad">
       <div className="panel">
