@@ -17,7 +17,10 @@
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  /* clip, not just hidden: a hidden box can still be scrolled by focus or scrollIntoView,
+     which would slide the page up under the background layers. */
   overflow: hidden;
+  overflow: clip;
   background: radial-gradient(1200px 760px at 60% 35%, #0c1629, var(--mt-bg) 70%);
   font-family: 'Hind Siliguri', 'Inter', system-ui, sans-serif;
   color: var(--mt-ink);
@@ -302,12 +305,22 @@
 }
 
 /* ---------- CTA ---------- */
+.mt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+  animation: mt-fade 1s ease-out 1.3s both;
+}
+
 .mt-btn {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 32px;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
   padding: 15px 28px;
   overflow: hidden;
   border-radius: 99px;
@@ -318,7 +331,19 @@
   text-decoration: none;
   box-shadow: 0 10px 30px rgba(22, 199, 132, 0.25);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
-  animation: mt-fade 1s ease-out 1.3s both;
+}
+
+.mt-btn-game {
+  border: 1px solid rgba(224, 180, 90, 0.55);
+  background: rgba(224, 180, 90, 0.1);
+  color: var(--mt-gold-light);
+  box-shadow: none;
+}
+
+.mt-btn-game:hover,
+.mt-btn-game:focus-visible {
+  background: rgba(224, 180, 90, 0.18);
+  box-shadow: 0 12px 30px rgba(224, 180, 90, 0.18);
 }
 
 .mt-btn:hover,
@@ -710,6 +735,243 @@
   animation: mt-fill 1.4s ease-in-out both;
 }
 
+/* ---------- Bull Run game ---------- */
+.mt-game-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(3, 6, 12, 0.72);
+  backdrop-filter: blur(8px);
+  animation: mt-fade 0.25s ease-out both;
+}
+
+.mt-game {
+  width: min(560px, 100%);
+  overflow: hidden;
+  border: 1px solid rgba(224, 180, 90, 0.35);
+  border-radius: 22px;
+  background: #0a1222;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.7);
+  animation: mt-dial-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.mt-game-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px 12px 18px;
+  border-bottom: 1px solid var(--mt-line);
+}
+
+.mt-game-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--mt-gold-light);
+}
+
+.mt-game-hud {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+  color: var(--mt-muted);
+}
+
+.mt-game-hud b {
+  color: var(--mt-ink);
+  font-size: 1.1rem;
+}
+
+.mt-game-lives {
+  color: var(--mt-red);
+  letter-spacing: 2px;
+}
+
+.mt-game-lost {
+  opacity: 0.25;
+}
+
+.mt-game-close {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--mt-line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--mt-ink);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.mt-game-close:hover,
+.mt-game-close:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.mt-game-stage {
+  position: relative;
+}
+
+.mt-game-canvas {
+  display: block;
+  width: 100%;
+  height: min(62vh, 520px);
+  touch-action: none;
+  cursor: none;
+  background: radial-gradient(600px 400px at 50% 100%, rgba(22, 199, 132, 0.12), transparent 70%), #070d1a;
+}
+
+.mt-game-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+  background: rgba(7, 13, 26, 0.82);
+  backdrop-filter: blur(3px);
+  animation: mt-fade 0.3s ease-out both;
+}
+
+.mt-game-screen p {
+  margin: 0;
+}
+
+.mt-game-big {
+  font-weight: 700;
+  font-size: clamp(2rem, 7vw, 2.8rem);
+  color: var(--mt-gold-light);
+}
+
+.mt-game-sub {
+  color: #c9d3e3;
+}
+
+.mt-game-rules {
+  display: grid;
+  gap: 10px;
+  margin: 10px 0 4px;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.mt-game-rules li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.02rem;
+}
+
+.mt-game-rules b {
+  color: var(--mt-green);
+}
+
+.mt-game-rules .mt-bad {
+  color: #ff8a92;
+}
+
+.mt-rule-bull,
+.mt-rule-bear {
+  width: 12px;
+  height: 26px;
+  border-radius: 3px;
+  background: var(--mt-green);
+  box-shadow: 0 -7px 0 -4px var(--mt-green), 0 7px 0 -4px var(--mt-green);
+}
+
+.mt-rule-bear {
+  background: var(--mt-red);
+  box-shadow: 0 -7px 0 -4px var(--mt-red), 0 7px 0 -4px var(--mt-red);
+}
+
+.mt-rule-coin {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff2c4, #c9962e);
+  color: #5a3e0a;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.mt-game-controls {
+  font-size: 0.88rem;
+  color: var(--mt-muted);
+}
+
+.mt-game-btn {
+  margin-top: 8px;
+  padding: 12px 26px;
+  border: 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--mt-green), var(--mt-accent));
+  color: #04110c;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.mt-game-btn:hover,
+.mt-game-btn:focus-visible {
+  transform: translateY(-2px);
+}
+
+.mt-game-btn-ghost {
+  border: 1px solid var(--mt-line);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--mt-ink);
+}
+
+.mt-game-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.mt-game-over {
+  font-family: 'Hind Siliguri', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: #ff8a92;
+}
+
+.mt-game-score {
+  font-weight: 700;
+  font-size: clamp(3rem, 12vw, 4.4rem);
+  line-height: 1.05;
+  color: var(--mt-ink);
+  animation: mt-pop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+
+.mt-game-record {
+  color: var(--mt-gold-light);
+  font-weight: 700;
+}
+
+.mt-game-rank {
+  font-size: 1.1rem;
+  color: var(--mt-green);
+}
+
+@media (max-width: 560px) {
+  .mt-game-best {
+    display: none;
+  }
+}
+
 /* ---------- Footer + ticker ---------- */
 .mt-hint {
   position: relative;
@@ -941,6 +1203,9 @@
   .mt-tasks {
     margin-left: auto;
     margin-right: auto;
+  }
+  .mt-actions {
+    justify-content: center;
   }
   .mt-tasks {
     text-align: left;

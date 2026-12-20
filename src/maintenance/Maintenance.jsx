@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Logo from '../components/Logo'
+import CandleGame from './CandleGame'
 import { MAINTENANCE_UNTIL } from '../config'
 import './maintenance.css'
 
@@ -182,7 +183,7 @@ function SymbolField() {
       canvas.parentElement.style.setProperty('--py', `${pointer.y}px`)
     }
     const onDown = (e) => {
-      if (still || (e.target instanceof Element && e.target.closest('a, button'))) return
+      if (still || (e.target instanceof Element && e.target.closest('a, button, .mt-game-overlay'))) return
       const r = canvas.getBoundingClientRect()
       const x = e.clientX - r.left
       const y = e.clientY - r.top
@@ -541,6 +542,8 @@ export default function Maintenance() {
     writeFlag('mt-booted')
     setBooted(true)
   }, [])
+  const [gameOpen, setGameOpen] = useState(false)
+  const closeGame = useCallback(() => setGameOpen(false), [])
 
   // A visitor who has this page open when the time is up gets the real site without refreshing.
   useEffect(() => {
@@ -604,10 +607,15 @@ export default function Maintenance() {
                 ))}
               </ul>
 
-              <a className="mt-btn" href={TELEGRAM} target="_blank" rel="noopener noreferrer">
-                <span className="mt-btn-shine" aria-hidden="true" />
-                আপডেট মিস করবেন না, টেলিগ্রামে জয়েন করুন <span aria-hidden="true">↗</span>
-              </a>
+              <div className="mt-actions">
+                <a className="mt-btn" href={TELEGRAM} target="_blank" rel="noopener noreferrer">
+                  <span className="mt-btn-shine" aria-hidden="true" />
+                  আপডেট মিস করবেন না, টেলিগ্রামে জয়েন করুন <span aria-hidden="true">↗</span>
+                </a>
+                <button type="button" className="mt-btn mt-btn-game" onClick={() => setGameOpen(true)}>
+                  🎮 অপেক্ষার ফাঁকে একটা গেম খেলুন
+                </button>
+              </div>
             </section>
 
             <section className="mt-clock" aria-label="ওয়েবসাইট আবার চালু হতে বাকি">
@@ -635,6 +643,8 @@ export default function Maintenance() {
       )}
 
       <Ticker />
+
+      {gameOpen && <CandleGame onClose={closeGame} />}
     </main>
   )
 }
