@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Logo from '../components/Logo'
 import { MAINTENANCE_UNTIL } from '../config'
 import './maintenance.css'
@@ -35,6 +35,38 @@ const TICKER = [
 
 const FIELD_SYMBOLS = ['$', '€', '£', '¥', '₿', '৳', '▲', '▼', '▲']
 const ORBIT_SYMBOLS = ['$', '৳', '€', '₿', '£', '¥']
+const SCRAMBLE_GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ$€£¥▲▼#%'
+
+const BOOT_LINES = [
+  ['connecting to fxsadnan server', 'OK'],
+  ['loading lessons & strategies', 'OK'],
+  ['syncing forex sessions', 'OK'],
+  ['site status', 'UNDER MAINTENANCE'],
+]
+
+// Forex session hours in UTC for December-January (northern winter, Sydney summer time).
+// The maintenance window ends on 2027-01-20, so these stay right for as long as the page is up.
+const SESSIONS = [
+  ['সিডনি', 21, 6],
+  ['টোকিও', 0, 9],
+  ['লন্ডন', 8, 17],
+  ['নিউ ইয়র্ক', 13, 22],
+]
+
+const readFlag = (key) => {
+  try {
+    return sessionStorage.getItem(key) === '1'
+  } catch {
+    return false
+  }
+}
+const writeFlag = (key) => {
+  try {
+    sessionStorage.setItem(key, '1')
+  } catch {
+    // Private mode without storage: the intro just plays again next time.
+  }
+}
 
 const BN_DIGITS = '০১২৩৪৫৬৭৮৯'
 const toBn = (n, pad = 2) =>
@@ -56,6 +88,7 @@ function SymbolField() {
     let w = 0
     let h = 0
     let parts = []
+    let bursts = []
     let raf = 0
 
     const spawn = (y) => {
@@ -124,6 +157,19 @@ function SymbolField() {
         ctx.fillText(p.s, p.x, p.y)
       }
 
+      // Click bursts: symbols thrown outward, falling and fading.
+      for (const b of bursts) {
+        b.x += b.vx
+        b.y += b.vy
+        b.vx *= 0.98
+        b.vy = b.vy * 0.98 + 0.09
+        b.life -= 0.016
+        ctx.font = `700 ${b.size}px "Space Grotesk", "Hind Siliguri", system-ui, sans-serif`
+        ctx.fillStyle = tint(b, Math.max(0, b.life) * 0.9)
+        ctx.fillText(b.s, b.x, b.y)
+      }
+      bursts = bursts.filter((b) => b.life > 0)
+
       if (!still) raf = requestAnimationFrame(draw)
     }
 
@@ -131,6 +177,28 @@ function SymbolField() {
       const r = canvas.getBoundingClientRect()
       pointer.x = e.clientX - r.left
       pointer.y = e.clientY - r.top
+      // Soft light that follows the pointer (drawn by .mt-wrap::before).
+      canvas.parentElement.style.setProperty('--px', `${pointer.x}px`)
+      canvas.parentElement.style.setProperty('--py', `${pointer.y}px`)
+    }
+    const onDown = (e) => {
+      if (still || (e.target instanceof Element && e.target.closest('a, button'))) return
+      const r = canvas.getBoundingClientRect()
+      const x = e.clientX - r.left
+      const y = e.clientY - r.top
+      for (let k = 0; k < 18; k++) {
+        const a = Math.random() * Math.PI * 2
+        const speed = 2 + Math.random() * 5
+        bursts.push({
+          x,
+          y,
+          vx: Math.cos(a) * speed,
+          vy: Math.sin(a) * speed - 2,
+          life: 1,
+          s: FIELD_SYMBOLS[Math.floor(Math.random() * FIELD_SYMBOLS.length)],
+          size: 14 + Math.random() * 18,
+        })
+      }
     }
     const onLeave = () => {
       pointer.x = -9999
@@ -141,11 +209,13 @@ function SymbolField() {
     draw()
     window.addEventListener('resize', resize)
     window.addEventListener('pointermove', onMove)
+    window.addEventListener('pointerdown', onDown)
     document.addEventListener('pointerleave', onLeave)
     return () => {
       cancelAnimationFrame(raf)
       window.removeEventListener('resize', resize)
       window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerdown', onDown)
       document.removeEventListener('pointerleave', onLeave)
     }
   }, [])
@@ -192,12 +262,133 @@ function useCountdown(target) {
   }, [])
   const left = Math.max(0, target - now)
   return {
+    now,
     done: left === 0,
     days: Math.floor(left / 86400000),
     hours: Math.floor(left / 3600000) % 24,
     minutes: Math.floor(left / 60000) % 60,
     seconds: Math.floor(left / 1000) % 60,
   }
+}
+
+// English text that starts as random glyphs and settles left to right; plays again on hover.
+// Only for Latin text: scrambling Bangla letters would break conjuncts.
+function Scramble({ text, delay = 300 }) {
+  const [out, setOut] = useState(text)
+  const timer = useRef(0)
+
+  const play = useCallback(() => {
+    if (prefersReducedMotion()) return
+    clearInterval(timer.current)
+    const total = text.length + 12
+    let frame = 0
+    timer.current = setInterval(() => {
+      frame += 1
+      const settled = Math.floor((frame / total) * text.length)
+      setOut(
+        [...text]
+          .map((ch, i) =>
+            ch === ' ' || i < settled ? ch : SCRAMBLE_GLYPHS[Math.floor(Math.random() * SCRAMBLE_GLYPHS.length)],
+          )
+          .join(''),
+      )
+      if (frame >= total) {
+        clearInterval(timer.current)
+        setOut(text)
+      }
+    }, 45)
+  }, [text])
+
+  useEffect(() => {
+    const t = setTimeout(play, delay)
+    return () => {
+      clearTimeout(t)
+      clearInterval(timer.current)
+    }
+  }, [play, delay])
+
+  return (
+    <span aria-hidden="true" onPointerEnter={play}>
+      {out}
+    </span>
+  )
+}
+
+function isSessionOpen(hour, start, end) {
+  return start < end ? hour >= start && hour < end : hour >= start || hour < end
+}
+
+// Forex is shut from Friday 22:00 to Sunday 21:00 UTC.
+function isWeekendClose(d) {
+  const day = d.getUTCDay()
+  const hour = d.getUTCHours()
+  return day === 6 || (day === 5 && hour >= 22) || (day === 0 && hour < 21)
+}
+
+// Real, live information while the site is down: which forex sessions are open right now.
+function Sessions({ now }) {
+  const d = new Date(now)
+  const hour = d.getUTCHours()
+  const weekend = isWeekendClose(d)
+  const dhaka = d.toLocaleTimeString('bn-BD', { timeZone: 'Asia/Dhaka', hour: 'numeric', minute: '2-digit' })
+
+  return (
+    <div className="mt-sessions">
+      <div className="mt-sessions-head">
+        <span>
+          Forex মার্কেট সেশন <em>· লাইভ</em>
+        </span>
+        <span>ঢাকা {dhaka}</span>
+      </div>
+      <div className="mt-sessions-row">
+        {SESSIONS.map(([name, start, end]) => {
+          const open = !weekend && isSessionOpen(hour, start, end)
+          return (
+            <span key={name} className={`mt-session${open ? ' is-open' : ''}`}>
+              <i aria-hidden="true" />
+              {name}
+              <b>{open ? 'খোলা' : 'বন্ধ'}</b>
+            </span>
+          )
+        })}
+      </div>
+      {weekend && <p className="mt-sessions-note">উইকেন্ড চলছে · সোমবার ভোর ৩টায় সিডনি সেশন দিয়ে মার্কেট খুলবে</p>}
+    </div>
+  )
+}
+
+// A two-second terminal boot before the page, once per visit; a click skips it.
+function BootIntro({ onDone }) {
+  const [shown, setShown] = useState(0)
+  const [leaving, setLeaving] = useState(false)
+
+  useEffect(() => {
+    const step = 260
+    const timers = BOOT_LINES.map((_, i) => setTimeout(() => setShown(i + 1), 200 + i * step))
+    const end = 200 + BOOT_LINES.length * step + 380
+    timers.push(setTimeout(() => setLeaving(true), end))
+    timers.push(setTimeout(onDone, end + 700))
+    return () => timers.forEach(clearTimeout)
+  }, [onDone])
+
+  return (
+    <div className={`mt-boot${leaving ? ' is-leaving' : ''}`} onClick={onDone} lang="en" aria-hidden="true">
+      <div className="mt-boot-box">
+        <Logo size="md" />
+        {BOOT_LINES.slice(0, shown).map(([label, result], i) => (
+          <p key={label} className="mt-boot-line">
+            <span className="mt-boot-prompt">&gt;</span>
+            {label}
+            <span className="mt-boot-dots" />
+            <span className={i === BOOT_LINES.length - 1 ? 'mt-boot-warn' : 'mt-boot-ok'}>{result}</span>
+          </p>
+        ))}
+        <div className="mt-boot-bar">
+          <span />
+        </div>
+      </div>
+    </div>
+  )
 }
 
 // Bangla is split by word, never by letter, so conjuncts and vowel signs stay whole.
@@ -344,7 +535,12 @@ function Ticker() {
 
 // Shown instead of the whole site while maintenance is on (see src/config.js and src/main.jsx).
 export default function Maintenance() {
-  const { done, days, hours, minutes, seconds } = useCountdown(REOPEN_AT)
+  const { now, done, days, hours, minutes, seconds } = useCountdown(REOPEN_AT)
+  const [booted, setBooted] = useState(() => prefersReducedMotion() || readFlag('mt-booted'))
+  const finishBoot = useCallback(() => {
+    writeFlag('mt-booted')
+    setBooted(true)
+  }, [])
 
   // A visitor who has this page open when the time is up gets the real site without refreshing.
   useEffect(() => {
@@ -358,77 +554,85 @@ export default function Maintenance() {
       <div className="mt-floor" aria-hidden="true" />
       <SymbolField />
 
-      <header className="mt-nav">
-        <Logo size="md" />
-        <span className="mt-badge" lang="en">
-          <span className="mt-badge-dot" aria-hidden="true" />
-          Under Maintenance
-        </span>
-      </header>
+      {!booted && <BootIntro onDone={finishBoot} />}
 
-      <div className="mt-hero">
-        <section className="mt-copy">
-          <p className="mt-alert">⚠ সব পেজ সাময়িকভাবে বন্ধ</p>
-
-          <p className="mt-kicker" lang="en">
-            Under Maintenance
-          </p>
-
-          <h1 className="mt-title">
-            <span className="mt-line">
-              <Words text="ওয়েবসাইট" start={0.2} />
+      {booted && (
+        <>
+          <header className="mt-nav">
+            <Logo size="md" />
+            <span className="mt-badge" lang="en">
+              <span className="mt-badge-dot" aria-hidden="true" />
+              Under Maintenance
             </span>
-            <span className="mt-line mt-line-hot">
-              <Words text="আপডেট চলছে" start={0.4} />
-            </span>
-          </h1>
+          </header>
 
-          <StatusLine />
+          <div className="mt-hero">
+            <section className="mt-copy">
+              <p className="mt-alert">⚠ সব পেজ সাময়িকভাবে বন্ধ</p>
 
-          <p className="mt-text">
-            মার্কেট কখনো থামে না, আমরাও না। নতুন লেসন, নতুন স্ট্র্যাটেজি আর আরও শক্তিশালী ফিচার নিয়ে
-            ওয়েবসাইট আপগ্রেড হচ্ছে। <strong>প্রায় ১ মাস পর</strong> নতুন রূপে আবার দেখা হবে।
-          </p>
+              <p className="mt-kicker" lang="en" aria-label="Under Maintenance">
+                <Scramble text="UNDER MAINTENANCE" delay={350} />
+              </p>
 
-          <ul className="mt-tasks">
-            {TASKS.map(([label, pct], i) => (
-              <li key={label} style={{ '--d': `${0.9 + i * 0.15}s` }}>
-                <div className="mt-task-row">
-                  <span>{label}</span>
-                  <span className="mt-task-pct">{toBn(pct)}%</span>
-                </div>
-                <div className="mt-task-bar" aria-hidden="true">
-                  <span style={{ width: `${pct}%` }} />
-                </div>
-              </li>
-            ))}
-          </ul>
+              <h1 className="mt-title">
+                <span className="mt-line">
+                  <Words text="ওয়েবসাইট" start={0.2} />
+                </span>
+                <span className="mt-line mt-line-hot">
+                  <Words text="আপডেট চলছে" start={0.4} />
+                </span>
+              </h1>
 
-          <a className="mt-btn" href={TELEGRAM} target="_blank" rel="noopener noreferrer">
-            <span className="mt-btn-shine" aria-hidden="true" />
-            আপডেট মিস করবেন না, টেলিগ্রামে জয়েন করুন <span aria-hidden="true">↗</span>
-          </a>
-        </section>
+              <StatusLine />
 
-        <section className="mt-clock" aria-label="ওয়েবসাইট আবার চালু হতে বাকি">
-          <Dial days={days} seconds={seconds} />
-          <div className="mt-count" role="timer">
-            <FlipUnit value={hours} label="ঘণ্টা" />
-            <span className="mt-colon" aria-hidden="true">
-              :
-            </span>
-            <FlipUnit value={minutes} label="মিনিট" />
-            <span className="mt-colon" aria-hidden="true">
-              :
-            </span>
-            <FlipUnit value={seconds} label="সেকেন্ড" />
+              <p className="mt-text">
+                মার্কেট কখনো থামে না, আমরাও না। নতুন লেসন, নতুন স্ট্র্যাটেজি আর আরও শক্তিশালী ফিচার নিয়ে
+                ওয়েবসাইট আপগ্রেড হচ্ছে। <strong>প্রায় ১ মাস পর</strong> নতুন রূপে আবার দেখা হবে।
+              </p>
+
+              <ul className="mt-tasks">
+                {TASKS.map(([label, pct], i) => (
+                  <li key={label} style={{ '--d': `${0.9 + i * 0.15}s` }}>
+                    <div className="mt-task-row">
+                      <span>{label}</span>
+                      <span className="mt-task-pct">{toBn(pct)}%</span>
+                    </div>
+                    <div className="mt-task-bar" aria-hidden="true">
+                      <span style={{ width: `${pct}%` }} />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+
+              <a className="mt-btn" href={TELEGRAM} target="_blank" rel="noopener noreferrer">
+                <span className="mt-btn-shine" aria-hidden="true" />
+                আপডেট মিস করবেন না, টেলিগ্রামে জয়েন করুন <span aria-hidden="true">↗</span>
+              </a>
+            </section>
+
+            <section className="mt-clock" aria-label="ওয়েবসাইট আবার চালু হতে বাকি">
+              <Dial days={days} seconds={seconds} />
+              <div className="mt-count" role="timer">
+                <FlipUnit value={hours} label="ঘণ্টা" />
+                <span className="mt-colon" aria-hidden="true">
+                  :
+                </span>
+                <FlipUnit value={minutes} label="মিনিট" />
+                <span className="mt-colon" aria-hidden="true">
+                  :
+                </span>
+                <FlipUnit value={seconds} label="সেকেন্ড" />
+              </div>
+              <Sessions now={now} />
+            </section>
           </div>
-        </section>
-      </div>
 
-      <p className="mt-foot" lang="en">
-        The site is under maintenance for a major upgrade. Back in about one month.
-      </p>
+          <p className="mt-hint">✨ স্ক্রিনের যেকোনো জায়গায় ক্লিক বা ট্যাপ করে দেখুন</p>
+          <p className="mt-foot" lang="en">
+            The site is under maintenance for a major upgrade. Back in about one month.
+          </p>
+        </>
+      )}
 
       <Ticker />
     </main>
