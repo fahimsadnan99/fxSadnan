@@ -2,13 +2,15 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import './binary.css'
-import { MAINTENANCE_MODE } from './config'
+import { MAINTENANCE_MODE, MAINTENANCE_UNTIL } from './config'
 
 const root = createRoot(document.getElementById('root'))
 const configured = import.meta.env.VITE_FIREBASE_API_KEY && import.meta.env.VITE_FIREBASE_PROJECT_ID
+// Ends by itself at MAINTENANCE_UNTIL, so the site comes back without a new deploy.
+const underMaintenance = MAINTENANCE_MODE && Date.now() < new Date(MAINTENANCE_UNTIL).getTime()
 
 // Maintenance mode replaces every route with one page and never loads the app itself.
-if (MAINTENANCE_MODE) {
+if (underMaintenance) {
   const { default: Maintenance } = await import('./maintenance/Maintenance.jsx')
   root.render(
     <StrictMode>

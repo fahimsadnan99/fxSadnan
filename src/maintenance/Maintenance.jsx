@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
+import { MAINTENANCE_UNTIL } from '../config'
 import './maintenance.css'
 
 const TELEGRAM = 'https://t.me/traderSadnan1'
-// About one month after the site was closed on 2026-12-20. Only drives the countdown:
-// the site comes back when MAINTENANCE_MODE in src/config.js is set to false.
-const REOPEN_AT = new Date('2027-01-20T00:00:00+06:00').getTime()
+// The site reopens by itself at this moment (see src/main.jsx); the countdown runs to it.
+const REOPEN_AT = new Date(MAINTENANCE_UNTIL).getTime()
 const PROGRESS = 72
 
 const TASKS = [
@@ -139,6 +139,12 @@ function Ticker() {
 // Shown instead of the whole site while MAINTENANCE_MODE is true in src/config.js.
 export default function Maintenance() {
   const { done, days, hours, minutes, seconds } = useCountdown(REOPEN_AT)
+
+  // A visitor who has this page open when the time is up gets the real site without refreshing.
+  useEffect(() => {
+    if (done) window.location.reload()
+  }, [done])
+
   const units = [
     [days, 'দিন'],
     [hours, 'ঘণ্টা'],

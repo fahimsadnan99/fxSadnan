@@ -1,8 +1,11 @@
 // MAINTENANCE MODE (chalu kora hoyeche 2026-12-20, ~1 mash er jonno).
-// true  = puro site er jaygay shudhu "Website Under Maintenance" page dekhay; kono page/route e dhoka jay na.
-// false = site ager moto shob page shoho normal chole (baki code kichui bodlano hoyni).
-// Bondho korte: false kore `npm run build` + deploy.
+// true  = MAINTENANCE_UNTIL porjonto puro site er jaygay shudhu "Under Maintenance" page dekhay;
+//         kono page/route e dhoka jay na. Oi shomoy par hole site nije nije ager moto chole ashe.
+// false = site ekhuni ager moto shob page shoho normal chole (baki code kichui bodlano hoyni).
+// Age bondho korte: false kore `npm run build` + deploy.
 export const MAINTENANCE_MODE = true
+// Ei shomoy er por maintenance page ar dekhabe na (Bangladesh time). Countdown o ei shomoy dhore chole.
+export const MAINTENANCE_UNTIL = '2027-01-20T00:00:00+06:00'
 
 // false = login chhara jekeu dashboard/editor e dhukte parbe (shudhu blog likhar shomoy er jonno).
 export const ADMIN_LOCK = true
