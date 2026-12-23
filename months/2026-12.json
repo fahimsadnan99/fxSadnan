@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T10:02:46+00:00",
+ "updated": "2026-12-23T19:00:05+00:00",
  "weeks": [
   [
    "2026-11-29",
@@ -3114,6 +3114,14 @@
    "title": "Personal Spending m/m",
    "forecast": "0.3%",
    "previous": "0.3%"
+  },
+  {
+   "date": "2026-12-23T08:30:00-05:00",
+   "country": "USD",
+   "impact": "Low",
+   "title": "Unemployment Claims",
+   "forecast": "190K",
+   "previous": "181K"
   },
   {
    "date": "2026-12-23T10:00:00-05:00",
