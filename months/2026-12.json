@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T19:00:05+00:00",
+ "updated": "2026-12-24T10:25:00+00:00",
  "weeks": [
   [
    "2026-11-29",
@@ -3172,6 +3172,14 @@
    "previous": ""
   },
   {
+   "date": "2026-12-23T22:44:00-05:00",
+   "country": "JPY",
+   "impact": "High",
+   "title": "BOJ Gov Ueda Speaks",
+   "forecast": "",
+   "previous": ""
+  },
+  {
    "date": "2026-12-24T02:02:00-05:00",
    "country": "EUR",
    "impact": "Holiday",
@@ -3258,6 +3266,14 @@
    "title": "German Bank Holiday",
    "forecast": "",
    "previous": ""
+  },
+  {
+   "date": "2026-12-25T02:02:00-05:00",
+   "country": "CNY",
+   "impact": "Low",
+   "title": "Foreign Direct Investment ytd/y",
+   "forecast": "",
+   "previous": "-2.4%"
   },
   {
    "date": "2026-12-25T02:03:00-05:00",
