@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T10:25:00+00:00",
+ "updated": "2026-12-25T18:43:49+00:00",
  "weeks": [
   [
    "2026-11-29",
@@ -3290,6 +3290,14 @@
    "title": "Bank Holiday",
    "forecast": "",
    "previous": ""
+  },
+  {
+   "date": "2026-12-25T04:00:00-05:00",
+   "country": "CNY",
+   "impact": "Low",
+   "title": "Foreign Direct Investment ytd/y",
+   "forecast": "",
+   "previous": "-2.4%"
   },
   {
    "date": "2026-12-25T08:00:00-05:00",
