@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T07:09:17+00:00",
+ "updated": "2026-12-29T17:16:45+00:00",
  "weeks": [
   [
    "2026-11-29",
@@ -3476,7 +3476,7 @@
    "country": "USD",
    "impact": "Low",
    "title": "Crude Oil Inventories",
-   "forecast": "",
+   "forecast": "-0.5M",
    "previous": "0.8M"
   },
   {
