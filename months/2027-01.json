@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T05:47:17+00:00",
+ "updated": "2026-12-29T07:09:17+00:00",
  "weeks": [
   [
    "2026-12-27",
@@ -20,7 +20,7 @@
    "country": "USD",
    "impact": "Low",
    "title": "Unemployment Claims",
-   "forecast": "189K",
+   "forecast": "188K",
    "previous": "181K"
   },
   {
