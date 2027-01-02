@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T23:40:20+00:00",
+ "updated": "2027-01-02T06:19:40+00:00",
  "weeks": [
   [
    "2026-12-27",
@@ -116,6 +116,14 @@
    "country": "USD",
    "impact": "Holiday",
    "title": "Bank Holiday",
+   "forecast": "",
+   "previous": ""
+  },
+  {
+   "date": "2027-01-02T09:00:00-05:00",
+   "country": "USD",
+   "impact": "Medium",
+   "title": "President Trump Speaks",
    "forecast": "",
    "previous": ""
   }
